@@ -1,0 +1,27 @@
+{
+  "date": "2026-08-22",
+  "runtime": "ollama",
+  "runtime_version": "0.32.15",
+  "model": "qwen2.5-coder:7b-instruct",
+  "context": 32768,
+  "gpu": "AMD Radeon RX 9060 XT",
+  "backend": "ROCm",
+  "suite": "filesieve-p15-v1",
+  "source_commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250",
+  "run_id": "20260822-204041",
+  "passed": 2,
+  "total": 5,
+  "task_results": {
+    "filesieve-explain-exact-safety": true,
+    "filesieve-fix-canonical-selection": false,
+    "filesieve-fix-media-boundary": false,
+    "filesieve-fix-config-precedence": false,
+    "filesieve-write-quick-hash-tests": true
+  },
+  "performance": {
+    "generation_tokens_per_second": 53.12,
+    "prompt_tokens_per_second": 1494.0,
+    "gpu_layers": "29/29"
+  },
+  "autonomous_repair_approved": false
+}

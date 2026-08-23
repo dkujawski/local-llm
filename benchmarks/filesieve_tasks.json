@@ -1,0 +1,120 @@
+{
+  "tasks": [
+    {
+      "id": "filesieve-explain-exact-safety",
+      "kind": "explain",
+      "source": {
+        "kind": "git",
+        "commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250"
+      },
+      "context_files": [
+        "docs/algorithm.md",
+        "src/filesieve/exact.py",
+        "test/test_exact.py"
+      ],
+      "prompt": "Explain how FileSieve prevents a quick-hash or full-hash collision from moving non-identical files. Trace the candidate path through run_exact_pipeline and mention what is logged when final verification fails. Do not propose edits.",
+      "required_terms": ["quick", "full", "byte", "collision"],
+      "max_tokens": 768
+    },
+    {
+      "id": "filesieve-fix-canonical-selection",
+      "kind": "edit",
+      "source": {
+        "kind": "git",
+        "commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250"
+      },
+      "setup_replacements": [
+        {
+          "file": "src/filesieve/exact.py",
+          "old": "ordered = sorted(group, key=lambda item: (item.mtime_ns, item.path))",
+          "new": "ordered = sorted(group, key=lambda item: (-item.mtime_ns, item.path))"
+        }
+      ],
+      "context_files": [
+        "src/filesieve/exact.py",
+        "test/test_sieve.py",
+        "docs/algorithm.md"
+      ],
+      "allowed_files": ["src/filesieve/exact.py"],
+      "required_changed_files": ["src/filesieve/exact.py"],
+      "response_format": "patch",
+      "prompt": "Fix the seeded regression in canonical duplicate selection. FileSieve must keep the oldest mtime_ns and then the lexicographically smallest path. Make the smallest reasonable change and edit no tests.",
+      "validation": [["{python}", "-m", "pytest", "-q"]],
+      "max_tokens": 512
+    },
+    {
+      "id": "filesieve-fix-media-boundary",
+      "kind": "edit",
+      "source": {
+        "kind": "git",
+        "commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250"
+      },
+      "setup_replacements": [
+        {
+          "file": "src/filesieve/media.py",
+          "old": "similar = score <= image_hamming_threshold",
+          "new": "similar = score < image_hamming_threshold"
+        }
+      ],
+      "context_files": [
+        "src/filesieve/media.py",
+        "test/test_media.py",
+        "docs/algorithm.md"
+      ],
+      "allowed_files": ["src/filesieve/media.py"],
+      "required_changed_files": ["src/filesieve/media.py"],
+      "response_format": "patch",
+      "prompt": "Fix the seeded image similarity threshold boundary regression. A Hamming distance exactly equal to the configured threshold must qualify. Preserve video behavior and edit only src/filesieve/media.py.",
+      "validation": [["{python}", "-m", "pytest", "-q"]],
+      "max_tokens": 512
+    },
+    {
+      "id": "filesieve-fix-config-precedence",
+      "kind": "edit",
+      "source": {
+        "kind": "git",
+        "commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250"
+      },
+      "setup_replacements": [
+        {
+          "file": "src/filesieve/sieve.py",
+          "old": "if mode is not None:\n            merged_mode = mode",
+          "new": "if mode is None:\n            merged_mode = mode"
+        }
+      ],
+      "context_files": [
+        "src/filesieve/sieve.py",
+        "src/filesieve/cmd.py",
+        "test/test_sieve.py",
+        "README.md"
+      ],
+      "allowed_files": ["src/filesieve/sieve.py"],
+      "required_changed_files": ["src/filesieve/sieve.py"],
+      "response_format": "patch",
+      "prompt": "Fix the seeded mode-precedence regression. Explicit constructor/CLI mode must override configuration, while an omitted mode must preserve the configured or default value. Make a narrow edit and do not change tests.",
+      "validation": [["{python}", "-m", "pytest", "-q"]],
+      "max_tokens": 512
+    },
+    {
+      "id": "filesieve-write-quick-hash-tests",
+      "kind": "edit",
+      "source": {
+        "kind": "git",
+        "commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250"
+      },
+      "context_files": [
+        "src/filesieve/exact.py",
+        "test/test_exact.py",
+        "docs/algorithm.md"
+      ],
+      "allowed_files": ["test/test_exact.py"],
+      "required_changed_files": ["test/test_exact.py"],
+      "required_file_terms": {
+        "test/test_exact.py": ["bytes_read", "blake2b", "empty"]
+      },
+      "prompt": "Add focused pytest coverage for quick_hash on an empty file. Assert the expected BLAKE2b digest and bytes_read without changing production code or existing tests. Edit only test/test_exact.py.",
+      "validation": [["{python}", "-m", "pytest", "-q"]],
+      "max_tokens": 2048
+    }
+  ]
+}

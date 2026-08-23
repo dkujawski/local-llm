@@ -1,0 +1,25 @@
+{
+  "date": "2026-08-22",
+  "runtime": "ollama",
+  "runtime_version": "0.32.15",
+  "model": "qwen2.5-coder:14b-instruct",
+  "quantization": "Q4_K_M",
+  "context": 32768,
+  "gpu": "AMD Radeon RX 9060 XT",
+  "backend": "ROCm",
+  "suite": "initial-p15-v1",
+  "passed": 5,
+  "total": 5,
+  "tasks": [
+    {"id": "explain-pricing", "passed": true, "wall_seconds": 3.05, "prompt_tokens": 278, "completion_tokens": 69},
+    {"id": "implement-clamp", "passed": true, "wall_seconds": 2.97, "prompt_tokens": 306, "completion_tokens": 75, "lines_added": 3, "lines_deleted": 2},
+    {"id": "fix-pricing-boundary", "passed": true, "wall_seconds": 3.16, "prompt_tokens": 305, "completion_tokens": 73, "lines_added": 1, "lines_deleted": 2},
+    {"id": "multi-file-retry", "passed": true, "wall_seconds": 3.26, "prompt_tokens": 385, "completion_tokens": 69, "lines_added": 1, "lines_deleted": 2},
+    {"id": "bounded-refactor", "passed": true, "wall_seconds": 3.34, "prompt_tokens": 305, "completion_tokens": 83, "lines_added": 4, "lines_deleted": 4}
+  ],
+  "notes": [
+    "All edit validations passed.",
+    "No disallowed files or response-format violations were observed.",
+    "This is a smoke baseline; broader repository and adversarial tasks remain for P16."
+  ]
+}

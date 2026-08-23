@@ -1,0 +1,10 @@
+[wsl2]
+memory=24GB
+swap=8GB
+networkingMode=mirrored
+dnsTunneling=true
+firewall=true
+
+[experimental]
+autoMemoryReclaim=gradual
+hostAddressLoopback=true

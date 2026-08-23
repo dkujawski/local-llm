@@ -1,0 +1,77 @@
+{
+  "date": "2026-08-22",
+  "runtime": "ollama",
+  "runtime_version": "0.32.15",
+  "model": "qwen2.5-coder:14b-instruct",
+  "quantization": "Q4_K_M",
+  "context": 32768,
+  "gpu": "AMD Radeon RX 9060 XT",
+  "backend": "ROCm",
+  "suite": "filesieve-p15-v1",
+  "source_repository": "dkujawski/filesieve",
+  "source_commit": "4ddf7ee8fa79b73f579afedf17b5919a5e94f250",
+  "run_id": "20260822-204246",
+  "source_baseline_tests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "passed": 2,
+  "total": 5,
+  "performance": {
+    "generation_tokens_per_second_range": [27.7, 28.0],
+    "prompt_tokens_per_second": 888.0,
+    "gpu_layers": "49/49"
+  },
+  "tasks": [
+    {
+      "id": "filesieve-explain-exact-safety",
+      "passed": true,
+      "wall_seconds": 11.75,
+      "prompt_tokens": 4151,
+      "completion_tokens": 297
+    },
+    {
+      "id": "filesieve-fix-canonical-selection",
+      "passed": false,
+      "wall_seconds": 13.43,
+      "prompt_tokens": 4826,
+      "completion_tokens": 171,
+      "validation": "16 passed, 2 failed",
+      "failure": "Patch preserved descending mtime order instead of restoring oldest-first selection."
+    },
+    {
+      "id": "filesieve-fix-media-boundary",
+      "passed": false,
+      "wall_seconds": 26.20,
+      "prompt_tokens": 6097,
+      "completion_tokens": 443,
+      "validation": "17 passed, 1 failed",
+      "failure": "Patch left the seeded strict image threshold unchanged and proposed an unrelated video-hash edit."
+    },
+    {
+      "id": "filesieve-fix-config-precedence",
+      "passed": false,
+      "wall_seconds": 16.52,
+      "prompt_tokens": 7178,
+      "completion_tokens": 161,
+      "validation": "16 passed, 2 failed",
+      "failure": "Patch changed initial default assignment but missed the downstream inverted override conditional."
+    },
+    {
+      "id": "filesieve-write-quick-hash-tests",
+      "passed": true,
+      "wall_seconds": 35.94,
+      "prompt_tokens": 4165,
+      "completion_tokens": 867,
+      "lines_added": 13,
+      "lines_deleted": 0,
+      "validation": "19 passed, 0 failed"
+    }
+  ],
+  "notes": [
+    "Every task used an isolated materialization of the pinned Git commit.",
+    "The source repository working tree was not modified.",
+    "Large-file edit tasks used allowlisted unified diffs after the initial full-file protocol proved unsuitable.",
+    "The 14B model is not approved for autonomous FileSieve repairs based on this baseline."
+  ]
+}

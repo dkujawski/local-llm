@@ -1,0 +1,32 @@
+{
+  "captured": "2026-08-23",
+  "host": {
+    "os": "Windows 11 Pro",
+    "architecture": "x64",
+    "wsl": "2.6.3.0",
+    "distribution": "Ubuntu 24.04.3 LTS",
+    "systemd": true
+  },
+  "gpu": {
+    "name": "AMD Radeon RX 9060 XT",
+    "rocmArchitecture": "gfx1200",
+    "vramGiB": 16
+  },
+  "runtime": {
+    "ollama": "0.32.15",
+    "rocmBundle": "rocm_v7_2",
+    "endpoint": "http://127.0.0.1:11434",
+    "contextLength": 32768,
+    "fitTargetMiB": 512,
+    "cloudDisabled": true
+  },
+  "models": [
+    "qwen3.5:9b-q4_K_M",
+    "qwen2.5-coder:7b-instruct",
+    "qwen2.5-coder:14b-instruct"
+  ],
+  "aliases": {
+    "code-default": "qwen3.5:9b-q4_K_M",
+    "code-fast": "qwen2.5-coder:7b-instruct"
+  }
+}

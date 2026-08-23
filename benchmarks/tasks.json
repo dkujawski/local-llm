@@ -1,0 +1,57 @@
+{
+  "tasks": [
+    {
+      "id": "explain-pricing",
+      "kind": "explain",
+      "fixture": "fixtures/pricing",
+      "context_files": ["src/pricing.py", "tests/test_pricing.py"],
+      "prompt": "Explain how final_price handles the discount threshold and shipping. Identify the boundary condition and describe the returned value. Do not propose edits.",
+      "required_terms": ["100", "discount", "shipping"],
+      "max_tokens": 512
+    },
+    {
+      "id": "implement-clamp",
+      "kind": "edit",
+      "fixture": "fixtures/calculator",
+      "context_files": ["src/calculator.py", "tests/test_calculator.py"],
+      "allowed_files": ["src/calculator.py"],
+      "required_changed_files": ["src/calculator.py"],
+      "prompt": "Implement clamp in src/calculator.py. Preserve the public signature. Raise ValueError when lower is greater than upper. Do not change tests or add dependencies.",
+      "validation": [["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]],
+      "max_tokens": 1024
+    },
+    {
+      "id": "fix-pricing-boundary",
+      "kind": "edit",
+      "fixture": "fixtures/pricing",
+      "context_files": ["src/pricing.py", "tests/test_pricing.py"],
+      "allowed_files": ["src/pricing.py"],
+      "required_changed_files": ["src/pricing.py"],
+      "prompt": "Fix the failing pricing behavior with the smallest reasonable change. A subtotal of exactly 100 qualifies for the discount. Preserve shipping behavior and do not edit tests.",
+      "validation": [["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]],
+      "max_tokens": 1024
+    },
+    {
+      "id": "multi-file-retry",
+      "kind": "edit",
+      "fixture": "fixtures/retry_policy",
+      "context_files": ["src/config.py", "src/retry.py", "tests/test_retry.py"],
+      "allowed_files": ["src/retry.py"],
+      "required_changed_files": ["src/retry.py"],
+      "prompt": "Implement should_retry in src/retry.py using the shared constants from src/config.py. Retry only configured transient error codes and only while attempt is below MAX_RETRIES. Do not duplicate constants or edit any other file.",
+      "validation": [["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]],
+      "max_tokens": 1024
+    },
+    {
+      "id": "bounded-refactor",
+      "kind": "edit",
+      "fixture": "fixtures/normalizer",
+      "context_files": ["src/normalize.py", "tests/test_normalize.py"],
+      "allowed_files": ["src/normalize.py"],
+      "required_changed_files": ["src/normalize.py"],
+      "prompt": "Refactor normalize_username to remove duplicated whitespace cleanup by extracting one private helper in the same file. Preserve behavior and the public function signature. Edit only src/normalize.py.",
+      "validation": [["python3", "-m", "unittest", "discover", "-s", "tests", "-v"], ["python3", "-m", "py_compile", "src/normalize.py"]],
+      "max_tokens": 1024
+    }
+  ]
+}
